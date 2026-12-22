@@ -1,0 +1,25 @@
+services:
+  localstack:
+    image: localstack/localstack:2026.11.2
+    container_name: novacloud-eh-localstack
+    ports:
+      - "127.0.0.1:4566:4566"
+    environment:
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN:?Renseignez LOCALSTACK_AUTH_TOKEN dans .env}
+      - SERVICES=s3,iam,ec2,sts,cloudtrail,cloudwatch,logs,kms
+      - DEBUG=${DEBUG:-0}
+      - PERSISTENCE=1
+      - ENFORCE_IAM=1
+    volumes:
+      - novacloud-data:/var/lib/localstack
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4566/_localstack/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+      start_period: 5s
+
+volumes:
+  novacloud-data:
+    name: novacloud-eh-data

@@ -1,0 +1,3 @@
+{"event":"app_start","service":"nova-app","status":"ok"}
+{"event":"sync","service":"nova-app","status":"ok","items":3}
+{"event":"app_stop","service":"nova-app","status":"ok"}

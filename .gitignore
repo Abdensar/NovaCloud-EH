@@ -1,0 +1,18 @@
+# Jeton LocalStack (ne jamais versionner)
+.env
+.env.*
+!.env.example
+
+# Fichiers produits pendant le laboratoire
+resultats/
+scenario/
+localstack-data/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Systeme
+.DS_Store
+Thumbs.db

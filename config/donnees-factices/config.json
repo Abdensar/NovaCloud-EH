@@ -1,0 +1,1 @@
+{"service":"nova-app","environment":"lab","feature_flags":{"new_ui":true,"beta_api":false}}
